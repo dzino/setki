@@ -5,7 +5,7 @@
 SETKI Grid replaces the standard Zoho CRM list view with a fully editable, high-performance data table. Edit any field inline, bulk-update dozens of rows at once, and see sparklines and color highlights right in the list — no extra pages, no exports, no switching tools.
 
 🔗 **Website:** [setki.dev](https://setki.dev)  
-📖 **Config Reference:** [setki.dev/docs](https://setki.dev/docs/)  
+📖 **Guide & Config Reference:** [setki.dev/guide](https://setki.dev/guide)  
 🛒 **Zoho Marketplace:** coming soon
 
 ---

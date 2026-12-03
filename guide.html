@@ -19,6 +19,14 @@
     #lightbox.open { display: flex; }
     #lightbox img { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: 0 25px 60px rgba(0,0,0,0.7); animation: lb-in .18s ease; }
     @keyframes lb-in { from { opacity: 0; transform: scale(0.93); } to { opacity: 1; transform: scale(1); } }
+    main pre { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(51, 65, 85, 0.5); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; font-size: 0.8rem; line-height: 1.6; }
+    main code { font-family: 'Fira Code', 'Cascadia Code', monospace; }
+    main pre code { color: #94a3b8; }
+    main :not(pre) > code { background: rgba(51,65,85,0.5); color: #7dd3fc; padding: 0.15em 0.4em; border-radius: 0.3rem; font-size: 0.85em; font-family: 'Fira Code', 'Cascadia Code', monospace; }
+    main table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    main th { text-align: left; padding: 0.6rem 1rem; color: #64748b; font-weight: 500; border-bottom: 1px solid #1e293b; }
+    main td { padding: 0.6rem 1rem; color: #94a3b8; border-bottom: 1px solid #0f172a; vertical-align: top; }
+    main td:first-child code { color: #7dd3fc; }
   </style>
 </head>
 
@@ -69,13 +77,20 @@
       <a href="#a11" class="toc-link">11. JSON editor</a>
       <a href="#a12" class="toc-link">12. Tabs</a>
       <a href="#a13" class="toc-link">13. Free tier and Pro seats</a>
+
+      <p class="toc-group-label">Part 3 — Config Reference</p>
+      <a href="#c1" class="toc-link">1. Full schema</a>
+      <a href="#c2" class="toc-link">2. Beyond the JSON</a>
+      <a href="#c3" class="toc-link">3. Field reference</a>
+      <a href="#c4" class="toc-link">4. Example configs</a>
+      <a href="#c5" class="toc-link">5. Troubleshooting</a>
     </aside>
 
     <!-- Content -->
     <main class="max-w-3xl mx-auto px-0 py-16 min-w-0">
 
     <h1 class="text-3xl font-bold text-white mb-2">SETKI Guide</h1>
-    <p class="text-slate-500 text-sm mb-8">Everything you need to install, use, and configure SETKI Grid, on one page. Last updated: 2026-11-10</p>
+    <p class="text-slate-500 text-sm mb-8">Everything you need to install, use, and configure SETKI Grid, on one page. Last updated: 2026-12-03</p>
 
     <div class="rounded-xl overflow-hidden border border-slate-800 mb-10 aspect-square">
       <iframe class="w-full h-full" src="https://www.youtube.com/embed/e73mKCyiYTA" title="SETKI Introduction" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
@@ -126,6 +141,16 @@
             <li><a href="#a11" class="text-blue-400 hover:underline">11. JSON editor</a></li>
             <li><a href="#a12" class="text-blue-400 hover:underline">12. Multiple tables (Tabs)</a></li>
             <li><a href="#a13" class="text-blue-400 hover:underline">13. Free tier and Pro seats</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-slate-500 text-xs uppercase tracking-wide mb-2">Part 3 — Config Reference</p>
+          <ul class="space-y-1 text-sm">
+            <li><a href="#c1" class="text-blue-400 hover:underline">1. Full schema</a></li>
+            <li><a href="#c2" class="text-blue-400 hover:underline">2. Beyond the JSON</a></li>
+            <li><a href="#c3" class="text-blue-400 hover:underline">3. Field reference</a></li>
+            <li><a href="#c4" class="text-blue-400 hover:underline">4. Example configs</a></li>
+            <li><a href="#c5" class="text-blue-400 hover:underline">5. Troubleshooting</a></li>
           </ul>
         </div>
       </div>
@@ -442,6 +467,514 @@
       <p class="text-slate-400 leading-relaxed mt-4">See the <a href="/terms" class="text-blue-400 hover:underline">Terms of Service</a> for billing details.</p>
     </section>
 
+    <!-- ============ PART 3 — CONFIG REFERENCE ============ -->
+    <h2 class="text-2xl font-bold text-white mb-1">Part 3 — Config Reference</h2>
+    <p class="text-slate-500 text-sm mb-10">Every field of the SETKI Grid configuration JSON (§11 above). For administrators building or editing configs directly — the JSON editor, AI-assisted config generation, or copying a config between widgets.</p>
+
+    <section id="c1" class="mb-10 scroll-mt-6">
+      <h3 class="text-lg font-semibold text-white mb-4">1. Full schema</h3>
+      <pre><code>{
+  "module": "Leads",
+  "editingEnabled": true,
+  "showSumsRow": true,
+  "filterVisible": false,
+  "addRowEnabled": true,
+  "multiEditEnabled": false,
+  "userSortsEnabled": true,
+  "defaultPerPage": 25,
+  "tableHeight": 0,
+  "hiddenKeys": [],
+  "pinnedKeys": [],
+  "columnEditable": {},
+  "columnRequired": {},
+  "columnLabels": {},
+  "columnAggregation": {},
+  "columnNumeric": {},
+  "columnText": {},
+  "columnDate": {},
+  "columnChart": {},
+  "adminFilters": [],
+  "adminSorts": [],
+  "roleMap": {},
+  "knownProfiles": []
+}</code></pre>
+    </section>
+
+    <section id="c2" class="mb-10 scroll-mt-6">
+      <h3 class="text-lg font-semibold text-white mb-4">2. Beyond the JSON — managed in the Settings UI</h3>
+      <p class="text-slate-400 leading-relaxed mb-4">A few features aren't part of the config JSON above — they're separate data, managed directly through the <strong class="text-slate-300">Settings (⚙)</strong> panel by an Administrator.</p>
+      <table class="mb-3">
+        <thead><tr><th>Feature</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Tabs</td><td>Sidebar of independently configured tables (different modules, filters, or columns) within one widget placement.</td></tr>
+          <tr><td>Presets</td><td>Named, reusable snapshots of a config JSON — save the current settings as a preset, apply any preset later.</td></tr>
+          <tr><td>Roles</td><td>Maps a Zoho CRM Profile to a preset (Settings → Roles tab), so different profiles see a different view automatically.</td></tr>
+          <tr><td>License / Seats</td><td>Assigns which users in the org get paid access once the team grows past the free tier (Settings → License tab).</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="c3" class="mb-16 scroll-mt-6">
+      <h3 class="text-lg font-semibold text-white mb-8">3. Field reference</h3>
+      <div class="space-y-10">
+
+        <div id="module" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>module</code> · string</h4>
+          <p class="text-slate-400 text-sm mb-3">Zoho CRM API name of the module to display. Common values: <code>Leads</code>, <code>Contacts</code>, <code>Deals</code>, <code>Accounts</code>, <code>Tasks</code>.</p>
+          <pre><code>"module": "Leads"</code></pre>
+        </div>
+
+        <div id="editingEnabled" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>editingEnabled</code> · boolean</h4>
+          <p class="text-slate-400 text-sm mb-3">Allow inline cell editing. When <code>false</code> the table is read-only for all users.</p>
+          <pre><code>"editingEnabled": true</code></pre>
+        </div>
+
+        <div id="showSumsRow" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>showSumsRow</code> · boolean</h4>
+          <p class="text-slate-400 text-sm mb-3">Show the totals row (Σ / ~) below the table.</p>
+          <pre><code>"showSumsRow": true</code></pre>
+        </div>
+
+        <div id="filterVisible" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>filterVisible</code> · boolean</h4>
+          <p class="text-slate-400 text-sm mb-3">Show the filter input row under column headers by default.</p>
+          <pre><code>"filterVisible": false</code></pre>
+        </div>
+
+        <div id="addRowEnabled" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>addRowEnabled</code> · boolean</h4>
+          <p class="text-slate-400 text-sm mb-3">Allow adding new records via the inline row at the bottom of the table.</p>
+          <pre><code>"addRowEnabled": true</code></pre>
+        </div>
+
+        <div id="multiEditEnabled" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>multiEditEnabled</code> · boolean</h4>
+          <p class="text-slate-400 text-sm mb-3">Enable row checkboxes for bulk edit / bulk delete.</p>
+          <pre><code>"multiEditEnabled": false</code></pre>
+        </div>
+
+        <div id="userSortsEnabled" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>userSortsEnabled</code> · boolean</h4>
+          <p class="text-slate-400 text-sm mb-3">Allow users to change sorting. When <code>false</code>, only <code>adminSorts</code> apply.</p>
+          <pre><code>"userSortsEnabled": true</code></pre>
+        </div>
+
+        <div id="defaultPerPage" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>defaultPerPage</code> · number</h4>
+          <p class="text-slate-400 text-sm mb-3">Default number of rows per page. Allowed values: <code>10</code>, <code>25</code>, <code>50</code>, <code>100</code>, <code>200</code>.</p>
+          <pre><code>"defaultPerPage": 25</code></pre>
+        </div>
+
+        <div id="tableHeight" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>tableHeight</code> · number</h4>
+          <p class="text-slate-400 text-sm mb-3">Fixed table height in pixels. <code>0</code> means auto (fills the available space).</p>
+          <pre><code>"tableHeight": 500</code></pre>
+        </div>
+
+        <div id="hiddenKeys" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>hiddenKeys</code> · string[]</h4>
+          <p class="text-slate-400 text-sm mb-3">API field names of columns to hide. Hidden columns are not rendered but still exist in the schema.</p>
+          <pre><code>"hiddenKeys": ["Description", "Created_By"]</code></pre>
+        </div>
+
+        <div id="pinnedKeys" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>pinnedKeys</code> · string[]</h4>
+          <p class="text-slate-400 text-sm mb-3">API field names of columns to pin to the left edge.</p>
+          <pre><code>"pinnedKeys": ["Name", "Amount"]</code></pre>
+        </div>
+
+        <div id="columnEditable" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>columnEditable</code> · object</h4>
+          <p class="text-slate-400 text-sm mb-3">Per-column editable override. Keys are API field names, values are booleans.</p>
+          <pre><code>"columnEditable": {
+  "Name": true,
+  "Amount": true,
+  "Created_Time": false
+}</code></pre>
+        </div>
+
+        <div id="columnRequired" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>columnRequired</code> · object</h4>
+          <p class="text-slate-400 text-sm mb-3">Per-column "required field" override. Keys are API field names, values are booleans. Works alongside the platform's own required-field metadata — can mark a field required even where the platform doesn't, or vice versa. Enforced on add-row, inline cell edit, and bulk edit alike.</p>
+          <pre><code>"columnRequired": {
+  "Last_Name": true,
+  "Email": true
+}</code></pre>
+        </div>
+
+        <div id="columnLabels" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>columnLabels</code> · object</h4>
+          <p class="text-slate-400 text-sm mb-3">Custom display label per column, overriding the platform's own field label. Keys are API field names, values are the label text shown in the column header.</p>
+          <pre><code>"columnLabels": {
+  "Lead_Score": "Score (1–10)"
+}</code></pre>
+        </div>
+
+        <div id="columnAggregation" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>columnAggregation</code> · object</h4>
+          <p class="text-slate-400 text-sm mb-3">Aggregation type for each column in the totals row.</p>
+          <table class="mb-3">
+            <thead><tr><th>Value</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>"sum"</code></td><td>Show Σ (sum)</td></tr>
+              <tr><td><code>"avg"</code></td><td>Show ~ (average)</td></tr>
+              <tr><td><code>"none"</code></td><td>Hide aggregation for this column</td></tr>
+            </tbody>
+          </table>
+          <pre><code>"columnAggregation": {
+  "Amount": "sum",
+  "Probability": "avg",
+  "Lead_Score": "none"
+}</code></pre>
+        </div>
+
+        <div id="columnNumeric" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>columnNumeric</code> · object</h4>
+          <p class="text-slate-400 text-sm mb-3">Display settings for number and stars columns.</p>
+          <pre><code>"columnNumeric": {
+  "Amount": {
+    "decimalPlaces": 2,
+    "suffix": "₽",
+    "stockMode": false,
+    "thresholdsEnabled": true,
+    "thresholdLow": 0,
+    "thresholdHigh": 100000,
+    "thresholdLowColor": "#fbebeb",
+    "thresholdHighColor": "#e8f0fe"
+  },
+  "Lead_Score": {
+    "stars": true
+  }
+}</code></pre>
+          <table class="mt-3">
+            <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>stars</code></td><td>boolean</td><td>Render as star rating instead of number</td></tr>
+              <tr><td><code>stockMode</code></td><td>boolean</td><td>Show ▲/▼ arrows relative to <code>stockThreshold</code></td></tr>
+              <tr><td><code>stockThreshold</code></td><td>number</td><td>Baseline value for stock arrows (default <code>0</code>)</td></tr>
+              <tr><td><code>thresholdsEnabled</code></td><td>boolean</td><td>Enable cell background color highlights</td></tr>
+              <tr><td><code>thresholdLow</code></td><td>number</td><td>Value below which low-color is applied</td></tr>
+              <tr><td><code>thresholdHigh</code></td><td>number</td><td>Value above which high-color is applied</td></tr>
+              <tr><td><code>thresholdLowColor</code></td><td>string</td><td>Hex color for low threshold background (default <code>#e05555</code>)</td></tr>
+              <tr><td><code>thresholdHighColor</code></td><td>string</td><td>Hex color for high threshold background (default <code>#1a6cf4</code>)</td></tr>
+              <tr><td><code>decimalPlaces</code></td><td>number</td><td>Decimal places to show (0–10)</td></tr>
+              <tr><td><code>suffix</code></td><td>string</td><td>Suffix appended to the value, e.g. <code>"₽"</code>, <code>"$"</code>, <code>" kg"</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="columnText" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>columnText</code> · object</h4>
+          <p class="text-slate-400 text-sm mb-3">Display settings for text/lookup/owner columns.</p>
+          <pre><code>"columnText": {
+  "Owner": { "avatarEnabled": true },
+  "Contact_Name": { "avatarEnabled": false }
+}</code></pre>
+          <table class="mt-3">
+            <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>avatarEnabled</code></td><td>boolean</td><td>Show avatar circle with initials next to the name (default <code>true</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="columnDate" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>columnDate</code> · object</h4>
+          <p class="text-slate-400 text-sm mb-3">Display settings for date and datetime columns.</p>
+          <pre><code>"columnDate": {
+  "Closing_Date": {
+    "deadlineHighlight": true,
+    "deadlineColorToday": "#f5a500",
+    "deadlineColorOverdue": "#e05555"
+  }
+}</code></pre>
+          <table class="mt-3">
+            <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>deadlineHighlight</code></td><td>boolean</td><td>Highlight overdue / today dates with color (default <code>true</code>)</td></tr>
+              <tr><td><code>deadlineColorToday</code></td><td>string</td><td>Hex color for "today" highlight (default <code>#eab308</code>)</td></tr>
+              <tr><td><code>deadlineColorOverdue</code></td><td>string</td><td>Hex color for overdue highlight (default <code>#e05555</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="columnChart" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>columnChart</code> · object</h4>
+          <p class="text-slate-400 text-sm mb-3">Sparkline chart settings for textarea columns.</p>
+          <pre><code>"columnChart": {
+  "Revenue_Chart": {
+    "enabled": true,
+    "sourceModule": "Deals",
+    "valueField": "Amount",
+    "labelField": "Closing_Date",
+    "sortField": "Closing_Date",
+    "sortOrder": "asc",
+    "maxPoints": 12,
+    "filters": [
+      {
+        "field": "Account_Name",
+        "operator": "equals",
+        "valueColumn": "Account_Name"
+      }
+    ]
+  }
+}</code></pre>
+          <table class="mt-3 mb-6">
+            <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>enabled</code></td><td>boolean</td><td>Must be <code>true</code> together with <code>sourceModule</code> and <code>valueField</code> for the chart to render in this column — lets you keep a configured chart temporarily off without losing its settings. Default <code>false</code>/absent (disabled)</td></tr>
+              <tr><td><code>sourceModule</code></td><td>string</td><td>Zoho CRM module to fetch chart data from</td></tr>
+              <tr><td><code>valueField</code></td><td>string</td><td>API field name for Y-axis values (must be numeric)</td></tr>
+              <tr><td><code>labelField</code></td><td>string</td><td>API field name for X-axis labels (e.g. a date field)</td></tr>
+              <tr><td><code>sortField</code></td><td>string</td><td>Field used to sort fetched records</td></tr>
+              <tr><td><code>sortOrder</code></td><td><code>"asc"</code> | <code>"desc"</code></td><td>Sort direction (default <code>"asc"</code>)</td></tr>
+              <tr><td><code>maxPoints</code></td><td>number</td><td>Maximum data points; oldest are trimmed (default <code>100</code>)</td></tr>
+              <tr><td><code>filters</code></td><td>ChartFilter[]</td><td>Filters applied when fetching chart data</td></tr>
+            </tbody>
+          </table>
+          <p class="text-slate-500 text-xs uppercase tracking-wider font-semibold mb-2">ChartFilter fields</p>
+          <table>
+            <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>field</code></td><td>string</td><td>API field name in the source module to filter on</td></tr>
+              <tr><td><code>operator</code></td><td>string</td><td><code>equals</code>, <code>not_equal</code>, <code>contains</code>, <code>starts_with</code>, <code>ends_with</code>, <code>greater_than</code>, <code>less_than</code>, <code>greater_equal</code>, <code>less_equal</code></td></tr>
+              <tr><td><code>valueColumn</code></td><td>string</td><td>API field name in the current row whose value is used as the filter value</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="adminFilters" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>adminFilters</code> · FilterCondition[]</h4>
+          <p class="text-slate-400 text-sm mb-3">Preset filters applied to every user's view. Users cannot remove them.</p>
+          <pre><code>"adminFilters": [
+  { "field": "Lead_Status", "operator": "not_equal", "value": "Dead" },
+  { "field": "Amount", "operator": "greater_than", "value": 0 }
+]</code></pre>
+          <table class="mt-3">
+            <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>field</code></td><td>string</td><td>API field name</td></tr>
+              <tr><td><code>operator</code></td><td>string</td><td><code>equals</code>, <code>not_equal</code>, <code>contains</code>, <code>not_contains</code>, <code>starts_with</code>, <code>ends_with</code>, <code>greater_than</code>, <code>less_than</code>, <code>greater_equal</code>, <code>less_equal</code></td></tr>
+              <tr><td><code>value</code></td><td>string | number</td><td>Filter value</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="adminSorts" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>adminSorts</code> · SortConfig[]</h4>
+          <p class="text-slate-400 text-sm mb-3">Preset sort order applied when the table loads (before any user interaction).</p>
+          <pre><code>"adminSorts": [
+  { "field": "Amount", "direction": "desc" },
+  { "field": "Closing_Date", "direction": "asc" }
+]</code></pre>
+          <table class="mt-3">
+            <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>field</code></td><td>string</td><td>API field name</td></tr>
+              <tr><td><code>direction</code></td><td><code>"asc"</code> | <code>"desc"</code></td><td>Sort direction</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="roleMap" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>roleMap</code> · object</h4>
+          <p class="text-slate-400 text-sm mb-3">Maps Zoho CRM Profile names to preset IDs. When a profile has a mapping the user sees the preset view instead of the base config.</p>
+          <pre><code>"roleMap": {
+  "Sales Manager": "preset_abc123",
+  "Support": "preset_xyz789"
+}</code></pre>
+        </div>
+
+        <div id="knownProfiles" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1"><code>knownProfiles</code> · string[]</h4>
+          <p class="text-slate-400 text-sm mb-3">List of profile names that appear in the Roles tab. Auto-populated when the Roles section is opened.</p>
+          <pre><code>"knownProfiles": ["Administrator", "Sales Manager", "Support"]</code></pre>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="c4" class="mb-16 scroll-mt-6">
+      <h3 class="text-lg font-semibold text-white mb-8">4. Example configs</h3>
+      <div class="space-y-10">
+
+        <div>
+          <h4 class="text-base font-semibold text-white mb-3">Minimal — read-only Leads table</h4>
+          <pre><code>{
+  "module": "Leads",
+  "editingEnabled": false,
+  "showSumsRow": false,
+  "filterVisible": false,
+  "addRowEnabled": false,
+  "multiEditEnabled": false,
+  "userSortsEnabled": true,
+  "defaultPerPage": 50,
+  "tableHeight": 0,
+  "hiddenKeys": ["Description", "Created_By", "Modified_By"],
+  "pinnedKeys": ["Name"],
+  "columnEditable": {},
+  "columnRequired": {},
+  "columnLabels": {},
+  "columnAggregation": {},
+  "columnNumeric": {},
+  "columnText": {},
+  "columnDate": {},
+  "columnChart": {},
+  "adminFilters": [],
+  "adminSorts": [{ "field": "Created_Time", "direction": "desc" }],
+  "roleMap": {},
+  "knownProfiles": []
+}</code></pre>
+        </div>
+
+        <div>
+          <h4 class="text-base font-semibold text-white mb-3">Sales pipeline — Deals with amount highlights and deadline colors</h4>
+          <pre><code>{
+  "module": "Deals",
+  "editingEnabled": true,
+  "showSumsRow": true,
+  "filterVisible": true,
+  "addRowEnabled": true,
+  "multiEditEnabled": true,
+  "userSortsEnabled": true,
+  "defaultPerPage": 25,
+  "tableHeight": 0,
+  "hiddenKeys": ["Description"],
+  "pinnedKeys": ["Deal_Name"],
+  "columnEditable": {
+    "Amount": true,
+    "Stage": true,
+    "Closing_Date": true
+  },
+  "columnRequired": {
+    "Stage": true
+  },
+  "columnLabels": {},
+  "columnAggregation": {
+    "Amount": "sum",
+    "Probability": "avg"
+  },
+  "columnNumeric": {
+    "Amount": {
+      "decimalPlaces": 0,
+      "suffix": " ₽",
+      "thresholdsEnabled": true,
+      "thresholdLow": 10000,
+      "thresholdHigh": 500000,
+      "thresholdLowColor": "#fbebeb",
+      "thresholdHighColor": "#e8f5e9"
+    },
+    "Probability": {
+      "suffix": " %",
+      "stockMode": true,
+      "stockThreshold": 50
+    }
+  },
+  "columnText": {
+    "Owner": { "avatarEnabled": true }
+  },
+  "columnDate": {
+    "Closing_Date": {
+      "deadlineHighlight": true,
+      "deadlineColorToday": "#f5a500",
+      "deadlineColorOverdue": "#e05555"
+    }
+  },
+  "columnChart": {},
+  "adminFilters": [
+    { "field": "Stage", "operator": "not_equal", "value": "Closed Lost" }
+  ],
+  "adminSorts": [
+    { "field": "Closing_Date", "direction": "asc" }
+  ],
+  "roleMap": {},
+  "knownProfiles": []
+}</code></pre>
+        </div>
+
+        <div>
+          <h4 class="text-base font-semibold text-white mb-3">Contacts with avatars and sparklines</h4>
+          <pre><code>{
+  "module": "Contacts",
+  "editingEnabled": true,
+  "showSumsRow": false,
+  "filterVisible": false,
+  "addRowEnabled": false,
+  "multiEditEnabled": false,
+  "userSortsEnabled": true,
+  "defaultPerPage": 50,
+  "tableHeight": 0,
+  "hiddenKeys": [],
+  "pinnedKeys": ["Full_Name"],
+  "columnEditable": {
+    "Phone": true,
+    "Email": true
+  },
+  "columnRequired": {
+    "Email": true
+  },
+  "columnLabels": {
+    "Lead_Score": "Score (1–10)"
+  },
+  "columnAggregation": {},
+  "columnNumeric": {
+    "Lead_Score": { "stars": true }
+  },
+  "columnText": {
+    "Full_Name": { "avatarEnabled": true },
+    "Account_Name": { "avatarEnabled": false }
+  },
+  "columnDate": {},
+  "columnChart": {
+    "Deal_History": {
+      "enabled": true,
+      "sourceModule": "Deals",
+      "valueField": "Amount",
+      "labelField": "Closing_Date",
+      "sortField": "Closing_Date",
+      "sortOrder": "asc",
+      "maxPoints": 10,
+      "filters": [
+        {
+          "field": "Contact_Name",
+          "operator": "equals",
+          "valueColumn": "Full_Name"
+        }
+      ]
+    }
+  },
+  "adminFilters": [],
+  "adminSorts": [{ "field": "Last_Name", "direction": "asc" }],
+  "roleMap": {},
+  "knownProfiles": []
+}</code></pre>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="c5" class="mb-16 scroll-mt-6">
+      <h3 class="text-lg font-semibold text-white mb-8">5. Troubleshooting</h3>
+      <div class="space-y-10">
+
+        <div id="empty-table" class="scroll-mt-6">
+          <h4 class="text-base font-semibold text-white mb-1">The table is empty or shows fewer records than expected</h4>
+          <p class="text-slate-400 text-sm mb-3">This is almost always a Zoho CRM data-sharing setting, not something SETKI controls. SETKI reads records through the official Zoho CRM API and can only display what the logged-in user is already permitted to see in Zoho — it has no separate permission layer of its own.</p>
+          <p class="text-slate-400 text-sm mb-3">Check <strong class="text-slate-300">Setup → Security Control → Roles and Sharing → Data Sharing Settings</strong> for the module you're viewing (e.g. Leads, Deals):</p>
+          <table class="mb-3">
+            <thead><tr><th>Setting</th><th>Effect</th></tr></thead>
+            <tbody>
+              <tr><td>Default Organization Permissions (OWD)</td><td>If set to <code>Private</code>, a user only sees their own records plus records of users below them in the Zoho Roles hierarchy — never records owned by users above or beside them.</td></tr>
+              <tr><td>Sharing Rules</td><td>Grant specific roles read (or read/write) access to records they wouldn't otherwise see, without changing OWD for everyone.</td></tr>
+            </tbody>
+          </table>
+          <p class="text-slate-400 text-sm">Fix: set the module's OWD to <code>Public</code>, or add a Sharing Rule covering the access direction you need. This is standard Zoho CRM behavior — the same rules apply with or without SETKI installed.</p>
+        </div>
+
+      </div>
+    </section>
+
     <!-- Help -->
     <section class="mb-10">
       <h2 class="text-lg font-semibold text-white mb-3">Need help?</h2>
@@ -467,6 +1000,7 @@
       var aside = document.querySelector('aside.sidebar-scroll');
       var lastActiveId = null;
       var firstRun = true;
+      var centerTimer = null;
 
       function centerActiveLink(link) {
         if (!aside || !link) return;
@@ -475,6 +1009,16 @@
         target = Math.max(0, Math.min(target, maxScroll));
         aside.scrollTo({ top: target, behavior: firstRun ? 'auto' : 'smooth' });
         firstRun = false;
+      }
+
+      // Ждём, пока скролл страницы успокоится, прежде чем центрировать меню —
+      // иначе при быстрой/смус-прокрутке через несколько секций подряд (особенно
+      // к первому/последнему пункту) меню дёргается к каждой промежуточной секции.
+      function scheduleCenterActiveLink(id) {
+        clearTimeout(centerTimer);
+        centerTimer = setTimeout(function () {
+          centerActiveLink(links[id]);
+        }, firstRun ? 0 : 150);
       }
 
       function onScroll() {
@@ -492,7 +1036,7 @@
         });
         if (currentId !== lastActiveId) {
           lastActiveId = currentId;
-          centerActiveLink(links[currentId]);
+          scheduleCenterActiveLink(currentId);
         }
       }
 

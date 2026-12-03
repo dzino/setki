@@ -26,14 +26,9 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://setki.dev/docs/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://setki.dev/guide</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://setki.dev/privacy</loc>
