@@ -6,7 +6,7 @@ SETKI Grid replaces the standard Zoho CRM list view with a fully editable, high-
 
 🔗 **Website:** [setki.dev](https://setki.dev)  
 📖 **Guide & Config Reference:** [setki.dev/guide](https://setki.dev/guide)  
-🛒 **Zoho Marketplace:** coming soon
+🛒 **Zoho Marketplace:** [marketplace.zoho.com/app/crm/setki-grid-extension-for-zoho-crm](https://marketplace.zoho.com/app/crm/setki-grid-extension-for-zoho-crm)
 
 ---
 
