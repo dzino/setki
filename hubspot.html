@@ -50,12 +50,22 @@
 <body class="bg-slate-950 text-slate-200 font-sans leading-relaxed">
 
   <!-- PRE-RELEASE BANNER -->
-  <div class="sticky top-0 z-50 bg-emerald-950/95 backdrop-blur border-b border-emerald-500/30 text-center text-sm text-emerald-300 px-6 py-3">
+  <div id="pre-release-banner" class="sticky top-0 z-50 bg-emerald-950/95 backdrop-blur border-b border-emerald-500/30 text-center text-sm text-emerald-300 px-6 py-3">
     🚀 Pre-release: full Pro functionality unlocked for everyone, free, with no user limit — while we're in early access.
   </div>
+  <script>
+    (function () {
+      function setBannerHeight() {
+        var b = document.getElementById('pre-release-banner');
+        if (b) document.documentElement.style.setProperty('--banner-h', b.offsetHeight + 'px');
+      }
+      setBannerHeight();
+      window.addEventListener('resize', setBannerHeight);
+    })();
+  </script>
 
   <!-- 1. HERO + VIDEO -->
-  <section id="demo" class="relative max-w-6xl mx-auto px-6 min-h-screen flex flex-col py-10">
+  <section id="demo" class="relative max-w-6xl mx-auto px-6 min-h-[calc(100vh-var(--banner-h,45px))] flex flex-col py-10">
 
     <!-- Row 1: text (headline + CTA) | demo video -->
     <div class="flex-1 flex items-center -translate-y-5">
