@@ -443,7 +443,11 @@
       <p class="text-slate-400 leading-relaxed mb-4">The License tab shows a different view depending on whether your organization has a Pro subscription:</p>
 
       <h4 class="text-base font-medium text-slate-200 mb-2">Free tier (no license key entered)</h4>
-      <p class="text-slate-400 leading-relaxed mb-4">The first 3 users of your organization by account creation date get full access automatically (this includes the super admin, who is typically the oldest account) — no configuration needed. This tab just shows you who those 3 are (read-only) and a counter. To extend access beyond 3 users, purchase a Pro subscription and enter the license key here.</p>
+      <p class="text-slate-400 leading-relaxed mb-4">The super admin always gets one of the 3 free seats automatically — no configuration needed. The other 2 are yours to assign: check specific users in this tab's list, the same checkbox picker used for Pro seats below. Leave none checked and those 2 seats default to the next-oldest accounts by creation date, same as before. To extend access beyond 3 users, purchase a Pro subscription and enter the license key here.</p>
+
+      <h4 class="text-base font-medium text-slate-200 mb-2 mt-4">If a Pro subscription lapses (key not removed)</h4>
+      <p class="text-slate-400 leading-relaxed mb-2">A failed or cancelled payment doesn't remove your license key by itself — that's a separate, deliberate action ("Remove key", see below). While the key is present but no longer valid, access temporarily follows the free-tier rule: the super admin plus the 2 oldest accounts from your full paid seat list (by creation date, same selection rule as always — not the order seats were originally assigned in).</p>
+      <p class="text-slate-400 leading-relaxed mb-2">Your full paid seat list isn't deleted — it's kept as-is on our servers for as long as you don't touch the checklist. If you do reassign seats while the subscription is lapsed (check different users, save), that new selection <strong class="text-slate-300">fully replaces</strong> the old list, not just for the 2 free slots but going forward — including after you pay again. Seats you remove this way don't come back automatically when billing resumes; add them back manually, along with any additional seats your restored plan covers.</p>
 
       <h4 class="text-base font-medium text-slate-200 mb-2">Buying seats</h4>
       <ol class="space-y-2 list-decimal list-inside">
@@ -459,7 +463,7 @@
         <li class="flex gap-2 text-slate-400"><span class="text-blue-400 shrink-0">—</span>A checklist of every user in your org — check the ones who should have Pro access, up to the number of seats you purchased</li>
         <li class="flex gap-2 text-slate-400"><span class="text-blue-400 shrink-0">—</span>Saving the key and saving seat assignments are separate actions (separate buttons)</li>
         <li class="flex gap-2 text-slate-400"><span class="text-blue-400 shrink-0">—</span>"Refresh limit" re-checks how many seats you've purchased — use this right after buying additional seats</li>
-        <li class="flex gap-2 text-slate-400"><span class="text-blue-400 shrink-0">—</span>"Remove key" (with confirmation) reverts the organization to the Free tier rules — the 3 free seats then go to the earliest-created users, same as above</li>
+        <li class="flex gap-2 text-slate-400"><span class="text-blue-400 shrink-0">—</span>"Remove key" (with confirmation) is a deliberate full reset, different from a subscription simply lapsing: it clears the saved seat list entirely and reverts the organization to the free-tier default (earliest-created users), rather than keeping it as candidates for the 2 assignable seats</li>
       </ul>
 
       <h4 class="text-base font-medium text-slate-200 mb-2 mt-4">Canceling</h4>
