@@ -5,3 +5,5 @@ Disallow: /hubspot-widget/
 Disallow: /demo/
 
 Sitemap: https://setki.dev/sitemap.xml
+
+# LLM-readable site summary: https://setki.dev/llms.txt

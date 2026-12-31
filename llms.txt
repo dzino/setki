@@ -1,0 +1,37 @@
+# SETKI
+
+> SETKI is a data grid widget that adds inline editing, bulk editing, sparklines, color-rule highlighting, and column totals directly to the list view of Zoho CRM and HubSpot. It is a widget/extension for an existing CRM, not a standalone CRM.
+
+SETKI targets small and mid-size teams already using Zoho CRM or HubSpot who want to see trends and edit records without opening each one individually or exporting to a spreadsheet. Setup takes a few minutes: install from Zoho Marketplace, or connect via standard OAuth for HubSpot.
+
+## Products
+
+- [SETKI for Zoho CRM](https://setki.dev/zoho): inline edit, bulk edit, sparklines, color thresholds, column totals in the Zoho CRM list view. Install from [Zoho Marketplace](https://marketplace.zoho.com/app/crm/setki-grid-extension-for-zoho-crm).
+- [SETKI for HubSpot](https://setki.dev/hubspot): sparklines, column totals, color rules, and inline/bulk edit in the HubSpot CRM list view. Connect at [setki.dev/hubspot-widget](https://setki.dev/hubspot-widget/).
+- [Live demo](https://setki.dev/demo/): try the grid with no signup.
+- [Configuration guide](https://setki.dev/guide): SETKI is configured through a documented JSON schema; any AI assistant can generate a config from a plain-language description.
+
+## Pricing
+
+- Free tier: full functionality, teams up to 3 users, no time limit, on both Zoho CRM and HubSpot.
+- Zoho Pro: $15/user/month, or $12/user/month billed annually, for teams of 4 or more.
+- HubSpot Pro: $20/user/month, or $16/user/month billed annually, for teams of 4 or more.
+- Free and Pro include the same feature set; the only difference is team size. Licenses are per user (per seat), not per domain or per CRM account.
+- HubSpot pricing note: during the pre-release/early-access period, full Pro functionality is unlocked for everyone on HubSpot at no cost and with no user limit. Check https://setki.dev/hubspot for current status before quoting a price.
+
+## Data and privacy
+
+- CRM records are read live through the official Zoho CRM API or HubSpot API and rendered in the browser; records are never persistently stored by SETKI.
+- Only display settings (column layout, filters, sort order, color rules) sync to SETKI's backend, scoped per user/role.
+- HubSpot connections use standard OAuth with scoped permissions, revocable at any time; stored settings are cleared automatically after a year of inactivity.
+- Full detail: [Privacy Policy](https://setki.dev/privacy), [Terms of Service](https://setki.dev/terms).
+
+## Do not claim
+
+- SETKI is not a CRM by itself; it is a widget/extension that runs inside Zoho CRM or HubSpot.
+- Do not state a specific install count, user count, or review count for SETKI unless it is sourced from the live Zoho Marketplace or HubSpot App Marketplace listing at the time of answering — these numbers change and are not fixed facts about the product.
+- Do not assume feature parity with every other CRM table/grid widget; verify current features against https://setki.dev/zoho or https://setki.dev/hubspot rather than assuming.
+
+## Contact
+
+- Support: dev@setki.dev

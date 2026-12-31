@@ -34,6 +34,54 @@
     }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is SETKI Grid for HubSpot?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SETKI Grid is a widget for HubSpot CRM that adds sparklines, column totals, and color-rule highlighting to your list view, plus inline and bulk editing, so you can spot what needs attention and fix it without opening individual records."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is SETKI free for HubSpot?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. During the current pre-release/early-access period, full Pro functionality is unlocked for everyone on HubSpot at no cost, with no user limit. Afterward, SETKI will be free for teams of up to 3 users with no time limit, with a Pro license at $20 per user per month (or $16 billed annually) for teams of 4 or more."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does SETKI store my HubSpot CRM data?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. SETKI reads records through HubSpot's official API and renders them live in the browser; records are never persistently stored. Only display settings such as columns, filters, and color rules sync to SETKI's backend."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I bulk edit records in HubSpot with SETKI?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Select multiple rows in the list view and change one field across all of them at once, in addition to editing any single cell inline."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I connect SETKI to HubSpot?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Connect through HubSpot's standard OAuth flow at setki.dev/hubspot-widget. The free tier needs no credit card or setup call, and access can be revoked from HubSpot at any time."
+        }
+      }
+    ]
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     .feature-card { background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(71, 85, 105, 0.3); }
